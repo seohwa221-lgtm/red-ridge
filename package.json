@@ -1,0 +1,19 @@
+{
+  "name": "red-ridge",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "node tests/check.mjs"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6"
+  }
+}

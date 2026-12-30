@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1730" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1730'/%3E%3Cpath d='M16 4l3 11 9 7-9-1-3 6-3-6-9 1 9-7z' fill='%23ff7a45'/%3E%3C/svg%3E" />
+  <title>붉은 능선</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="view"></canvas>
+
+  <div id="mist"></div>
+
+  <div id="hud" hidden>
+    <div id="markers"></div>
+    <div id="reticle"><i></i></div>
+    <div id="hurt"></div>
+    <div class="top">
+      <div class="stat"><span>점수</span><b id="score">0</b></div>
+      <div class="bars">
+        <div class="bar" id="hp"><span>체력</span><div><i></i></div><b>100</b></div>
+        <div class="bar" id="fuel"><span>부스터</span><div><i></i></div></div>
+      </div>
+      <div class="stat right"><span>고도</span><b><em id="alt">0</em><small>m</small></b></div>
+    </div>
+    <div id="notice" role="status"></div>
+    <div id="stickZone"><div id="stick"><i></i></div></div>
+    <div id="buttons">
+      <button id="boostBtn" type="button">부스터</button>
+      <button id="fireBtn" type="button">발사</button>
+    </div>
+  </div>
+
+  <section id="start" class="screen">
+    <div class="panel">
+      <h1>붉은 능선</h1>
+      <p>해가 지기 전까지, 산맥 위의 적기를 떨어뜨리세요.</p>
+      <button id="startBtn" type="button" disabled>불러오는 중</button>
+      <dl class="keys touch"><dt>왼쪽 조이스틱</dt><dd>상승 · 하강 · 선회</dd><dt>오른쪽 버튼</dt><dd>발사 · 부스터</dd></dl>
+      <dl class="keys mouse"><dt>방향키</dt><dd>상승 · 하강 · 선회</dd><dt>스페이스</dt><dd>발사</dd><dt>Shift</dt><dd>부스터</dd></dl>
+      <p class="best" id="best" hidden></p>
+    </div>
+  </section>
+
+  <section id="dead" class="screen" hidden>
+    <div class="panel">
+      <h2>격추됐습니다</h2>
+      <p class="result"><b id="finalScore">0</b><span id="finalDetail"></span></p>
+      <button id="againBtn" type="button">다시 시작</button>
+    </div>
+  </section>
+
+  <section id="paused" class="screen" hidden>
+    <div class="panel"><h2>일시정지</h2><button id="resumeBtn" type="button">계속하기</button></div>
+  </section>
+
+  <div id="debug" hidden></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
